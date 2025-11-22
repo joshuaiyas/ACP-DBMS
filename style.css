@@ -1,0 +1,297 @@
+/* General Setup and Typography */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #0a0a2e; /* Light background */
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+    font-weight: 700;
+}
+
+/* **IMPROVEMENT:** Added padding to main for section separation */
+main {
+    padding-bottom: 20px;
+}
+
+/* Header and Navigation */
+header {
+    background-color: #0077b6; /* Deep water blue */
+    color: white;
+    padding: 10px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky; /* **IMPROVEMENT:** Sticky header */
+    top: 0;
+    z-index: 100;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8em;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+    transition: background-color 0.3s;
+}
+
+nav a:hover {
+    background-color: #0096c7; /* Lighter blue on hover */
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('flood-image-placeholder.jpg'); /* Replace with a real image */
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h2 {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: #00b4d8; /* Bright blue for action */
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #48cae4;
+}
+
+.cta-button.secondary {
+    background-color: #5aa961; /* Green for Awareness/Safety */
+}
+
+.cta-button.secondary:hover {
+    background-color: #74c67f;
+}
+
+/* Flood Status Section */
+.flood-status-section, .sdg-section, .awareness-section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.flood-status-section {
+    background-color: white;
+}
+
+.flood-status-section h3 {
+    color: #0077b6;
+    margin-bottom: 40px;
+}
+
+/* **FIX:** Use Flexbox for the card wrapper */
+.status-cards-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* Space between cards */
+    flex-wrap: wrap; /* Allows wrapping on smaller screens */
+}
+
+.status-card {
+    border-radius: 8px;
+    padding: 20px;
+    /* Removed margin: 15px; and display: inline-block; as they conflict with the flex layout */
+    margin: 0; /* Reset margin */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 45%; /* Use a percentage for flexible width */
+    min-width: 300px;
+    text-align: left;
+}
+
+.status-card.danger {
+    background-color: #ffe8e8; /* Light red/danger background */
+    border-left: 5px solid #e63946; /* Strong red indicator */
+}
+
+.status-card.safe {
+    background-color: #e8ffe8; /* Light green/safe background */
+    border-left: 5px solid #5aa961; /* Strong green indicator */
+}
+
+.status-card h4 {
+    margin-bottom: 5px;
+    font-size: 1.3em;
+}
+
+.level {
+    font-size: 1.5em;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.update-time {
+    font-size: 0.9em;
+    color: #666;
+}
+
+/* SDG Section */
+.sdg-section {
+    background-color: #e6f7ff; /* Very light blue background */
+}
+
+.sdg-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.sdg-card {
+    padding: 25px;
+    border-radius: 10px;
+    /* width: 45%; and min-width: 300px; are fine for flex-wrap */
+    width: 45%;
+    min-width: 300px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.sdg11 {
+    background-color: #ff9900; /* Orange - SDG 11 color */
+    color: white;
+}
+
+.sdg13 {
+    background-color: #33cc33; /* Dark Green - SDG 13 color */
+    color: white;
+}
+
+.sdg-card h4 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    z-index: 2; /* Bring text above the number */
+    position: relative;
+}
+
+.sdg-card p {
+    font-size: 1em;
+    z-index: 2;
+    position: relative;
+}
+
+.sdg-number {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 120px;
+    font-weight: 700;
+    opacity: 0.1;
+    line-height: 1;
+    z-index: 1;
+}
+
+/* Awareness Section */
+.awareness-section {
+    background-color: #f4f4f9;
+}
+
+.awareness-section p {
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+/* Footer */
+footer {
+    background-color: #004d73; /* Darker blue */
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.9em;
+}
+
+/* Media Query for Mobile Responsiveness */
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* **FIX/IMPROVEMENT:** Center-align and wrap nav links on mobile */
+    nav ul {
+        margin-top: 10px;
+        flex-wrap: wrap; /* Allow links to wrap to the next line */
+        justify-content: center; /* Center the links */
+    }
+
+    nav li {
+        flex-basis: 50%; /* Make list items take up half the width for a 2x2 layout */
+        text-align: center;
+    }
+
+    nav a {
+        padding: 8px 10px;
+        font-size: 0.9em;
+    }
+
+    .hero {
+        padding: 60px 20px;
+    }
+    
+    /* **FIX:** Removed width: 100%; for status-card here, as the wrapper handles it better */
+    .status-card {
+        width: 100%; /* Now inside a flex container, this is fine */
+        margin-bottom: 20px; /* Add vertical spacing between stacked cards */
+        min-width: unset; /* Allow it to shrink if needed */
+    }
+
+    .sdg-card {
+        width: 100%;
+        margin: 0; /* Reset margin as gap is used on the grid */
+    }
+    
+    .status-cards-wrapper {
+        gap: 0; /* Remove horizontal gap when stacked vertically */
+        flex-direction: column;
+    }
+
+    .sdg-grid {
+        gap: 20px;
+    }
+}
